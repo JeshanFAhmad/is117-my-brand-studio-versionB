@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -10,38 +11,45 @@
     <title>Everyday — made simple</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="order-history.css" />
     <script src="shop.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+
     <aside class="brand-note" aria-label="Everyday brand note">
-      <span
-        ><strong>Everyday, made simple.</strong> One white T-shirt, room for
-        your point of view.</span
-      >
-      <a href="styleguide.html"
-        >Our approach <span aria-hidden="true">↗</span></a
-      >
+      <span>
+        <strong>Everyday, made simple.</strong> One white T-shirt, room for
+        your point of view.
+      </span>
+      <a href="styleguide.html">
+        Our approach <span aria-hidden="true">↗</span>
+      </a>
     </aside>
+
     <header class="site-header wrap">
-      <a class="brand-link" href="index.html" aria-label="Everyday home"
-        ><img
+      <a class="brand-link" href="index.html" aria-label="Everyday home">
+        <img
           class="wordmark"
           src="assets/everyday-daily-fold.svg"
           alt="Everyday, with the Daily Fold mark"
           width="175"
           height="32"
-      /></a>
+        />
+      </a>
+
       <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link" href="index.html" aria-current="page">Shop</a>
+        <a class="nav-link" href="#order-history">Order History</a>
         <a class="nav-link" href="styleguide.html">Style guide</a>
-        <a class="nav-link" href="studio.html"
-          >Studio <span aria-hidden="true">↗</span></a
-        >
+        <a class="nav-link" href="studio.html">
+          Studio <span aria-hidden="true">↗</span>
+        </a>
       </nav>
-      <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
-        >Demo bag <span id="bag-count" class="bag-count">0</span></a
-      >
+
+      <a class="bag-link" href="#demo-bag" aria-label="View demo bag">
+        Demo bag <span id="bag-count" class="bag-count">0</span>
+      </a>
     </header>
 
     <main id="main">
@@ -64,8 +72,14 @@
               aria-label="Front view"
               aria-current="true"
             >
-              <img src="assets/white-shirt.svg" alt="" width="80" height="88" />
+              <img
+                src="assets/white-shirt.svg"
+                alt=""
+                width="80"
+                height="88"
+              />
             </button>
+
             <button
               class="gallery-thumbnail"
               type="button"
@@ -74,10 +88,13 @@
               <span aria-hidden="true">W</span>
             </button>
           </div>
+
           <div class="product-visual">
             <div class="visual-label">
-              <span>Everyday / 001</span><span>Front view</span>
+              <span>Everyday / 001</span>
+              <span>Front view</span>
             </div>
+
             <img
               class="shirt-image"
               src="assets/white-shirt.svg"
@@ -86,9 +103,10 @@
               height="880"
               fetchpriority="high"
             />
+
             <div class="image-caption">
-              <span>One product. Room for your point of view.</span
-              ><span aria-hidden="true">01</span>
+              <span>One product. Room for your point of view.</span>
+              <span aria-hidden="true">01</span>
             </div>
           </div>
         </div>
@@ -96,58 +114,83 @@
         <div class="purchase-panel">
           <div class="product-information">
             <p class="eyebrow">
-              <span class="status-dot" aria-hidden="true"></span> The Everyday
-              edit / demo
+              <span class="status-dot" aria-hidden="true"></span>
+              The Everyday edit / demo
             </p>
+
             <h1 id="product-title">The white T-shirt.</h1>
             <p class="product-intro">Everyday, made simple.</p>
+
             <p class="muted product-description">
               Comfortable, simple T-shirts for everyday wear.
             </p>
+
             <div class="price-row">
               <p class="price">$28 <span>USD</span></p>
               <span class="micro-label">Fictional demo price</span>
             </div>
+
             <form id="product-form" class="product-form" novalidate>
               <fieldset aria-describedby="size-help size-error">
                 <legend>Choose a size</legend>
+
                 <p id="size-help" class="field-help">
                   Demo sizes: S, M, L, and XL.
                 </p>
+
                 <div class="size-options">
-                  <label class="size-option"
-                    ><input type="radio" name="size" value="S" /><span
-                      >S</span
-                    ></label
-                  >
-                  <label class="size-option"
-                    ><input type="radio" name="size" value="M" /><span
-                      >M</span
-                    ></label
-                  >
-                  <label class="size-option"
-                    ><input type="radio" name="size" value="L" /><span
-                      >L</span
-                    ></label
-                  >
-                  <label class="size-option"
-                    ><input type="radio" name="size" value="XL" /><span
-                      >XL</span
-                    ></label
-                  >
+                  <label class="size-option">
+                    <input type="radio" name="size" value="S" />
+                    <span>S</span>
+                  </label>
+
+                  <label class="size-option">
+                    <input type="radio" name="size" value="M" />
+                    <span>M</span>
+                  </label>
+
+                  <label class="size-option">
+                    <input type="radio" name="size" value="L" />
+                    <span>L</span>
+                  </label>
+
+                  <label class="size-option">
+                    <input type="radio" name="size" value="XL" />
+                    <span>XL</span>
+                  </label>
                 </div>
+
                 <p id="size-error" class="field-error" role="alert" hidden>
                   Choose a size before adding the shirt to your demo bag.
                 </p>
               </fieldset>
+
+              <div class="quantity-control">
+                <label for="quantity">Quantity</label>
+                <input
+                  id="quantity"
+                  name="quantity"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value="1"
+                  required
+                />
+                <p id="quantity-error" class="field-error" role="alert" hidden>
+                  Choose a quantity between 1 and 10.
+                </p>
+              </div>
+
               <button class="button button-primary add-button" type="submit">
                 Add to demo bag <span aria-hidden="true">↗</span>
               </button>
             </form>
+
             <p class="demo-disclaimer">
-              A classroom interaction, using fictional product data. No order,
-              payment, or personal information is collected.
+              A classroom interaction using fictional product data. No real
+              payment or personal information is collected.
             </p>
+
             <dl class="product-facts">
               <div>
                 <dt>Color</dt>
@@ -177,12 +220,15 @@
             Start with the plain white tee and pieces you already enjoy wearing.
           </p>
         </article>
+
         <section class="style-choice" aria-labelledby="style-choice-title">
           <p class="eyebrow">Your call / optional</p>
           <h2 id="style-choice-title">How do you want to wear it?</h2>
+
           <p class="field-help">
             Pick a direction to see a matching idea. Your choice is not saved.
           </p>
+
           <div
             class="style-choice-options"
             role="group"
@@ -196,6 +242,7 @@
             >
               Keep it understated
             </button>
+
             <button
               class="button button-secondary style-choice-button"
               type="button"
@@ -205,6 +252,7 @@
               Add a little expression
             </button>
           </div>
+
           <p
             id="style-suggestion"
             class="style-choice-suggestion"
@@ -225,6 +273,7 @@
           <p class="eyebrow">A small working interaction</p>
           <h2 id="bag-title">Your demo bag.</h2>
         </div>
+
         <div class="bag-details">
           <p
             id="bag-status"
@@ -235,23 +284,78 @@
           >
             Your demo bag is empty. Choose a size to try it.
           </p>
+
           <ul id="bag-items" class="bag-items"></ul>
-          <button id="clear-bag" class="text-button" type="button" disabled>
-            Empty demo bag
-          </button>
+
+          <p id="bag-total" class="bag-total">Demo total: $0.00</p>
+
+          <div class="bag-actions">
+            <button
+              id="clear-bag"
+              class="text-button"
+              type="button"
+              disabled
+            >
+              Empty demo bag
+            </button>
+
+            <button
+              id="checkout-button"
+              class="button button-primary"
+              type="button"
+              disabled
+            >
+              Place demo order <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
           <p class="field-help">
-            The bag resets when this page reloads. There is no checkout.
+            This is a simulated checkout. No payment is made.
           </p>
         </div>
+      </section>
+
+      <section
+        id="order-history"
+        class="order-history-section wrap"
+        aria-labelledby="order-history-title"
+      >
+        <div class="order-history-heading">
+          <div>
+            <p class="eyebrow">Your saved demo orders</p>
+            <h2 id="order-history-title">Order History.</h2>
+          </div>
+
+          <p class="order-history-intro">
+            Find your previous demo orders and check their reference numbers
+            and totals.
+          </p>
+        </div>
+
+        <p
+          id="order-history-status"
+          class="order-history-status"
+          role="status"
+          aria-live="polite"
+        >
+          No saved demo orders yet.
+        </p>
+
+        <div id="order-list" class="order-list"></div>
+
+        <p class="order-storage-note">
+          Demo orders are saved in this browser on this device. They are not
+          shared between devices or browsers.
+        </p>
       </section>
     </main>
 
     <footer class="site-footer wrap">
       <p>Everyday <span class="footer-separator"> / </span> Daily Fold</p>
       <p class="footer-tagline">A simple starting point for every day.</p>
-      <a href="styleguide.html"
-        >The Everyday approach <span aria-hidden="true">↗</span></a
-      >
+      <a href="styleguide.html">
+        The Everyday approach <span aria-hidden="true">↗</span>
+      </a>
     </footer>
   </body>
 </html>
