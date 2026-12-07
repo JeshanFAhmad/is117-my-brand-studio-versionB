@@ -1,4 +1,3 @@
-
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -78,9 +77,7 @@ test("positive: a demo order is saved and can be found after reloading", async (
   await expect(page.locator("#bag-count")).toHaveText("2");
   await expect(page.locator("#bag-total")).toContainText("$56.00");
 
-  await page
-    .getByRole("button", { name: /Place demo order/ })
-    .click();
+  await page.getByRole("button", { name: /Place demo order/ }).click();
 
   const orderHeading = page.locator(".order-card h3");
 
@@ -89,9 +86,7 @@ test("positive: a demo order is saved and can be found after reloading", async (
   await expect(page.locator(".order-items")).toContainText(
     "White T-shirt · Size M · Quantity 2",
   );
-  await expect(page.locator(".order-total")).toHaveText(
-    "Order total: $56.00",
-  );
+  await expect(page.locator(".order-total")).toHaveText("Order total: $56.00");
 
   const savedReference = await orderHeading.textContent();
 
@@ -101,9 +96,7 @@ test("positive: a demo order is saved and can be found after reloading", async (
   await expect(page.locator(".order-items")).toContainText(
     "White T-shirt · Size M · Quantity 2",
   );
-  await expect(page.locator(".order-total")).toHaveText(
-    "Order total: $56.00",
-  );
+  await expect(page.locator(".order-total")).toHaveText("Order total: $56.00");
 });
 
 test("optional style choice shows a matching idea without changing the bag", async ({
@@ -243,9 +236,7 @@ for (const route of ["/", "/styleguide.html", "/studio.html"]) {
           href,
         ).toBeGreaterThan(0);
       } else if (!/^(https?:|mailto:)/.test(href)) {
-        const response = await page.request.get(
-          new URL(href, page.url()).href,
-        );
+        const response = await page.request.get(new URL(href, page.url()).href);
 
         expect(response.ok(), href).toBeTruthy();
       }
