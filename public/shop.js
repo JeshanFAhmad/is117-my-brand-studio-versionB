@@ -1,4 +1,3 @@
-
 "use strict";
 
 (() => {
@@ -42,7 +41,7 @@
 
       const parsedOrders = JSON.parse(savedOrders);
       return Array.isArray(parsedOrders) ? parsedOrders : [];
-    } catch (error) {
+    } catch {
       return [];
     }
   }
@@ -51,7 +50,7 @@
     try {
       localStorage.setItem(storageKey, JSON.stringify(orders));
       return true;
-    } catch (error) {
+    } catch {
       bagStatus.textContent =
         "Your browser could not save this order. Check your browser storage settings and try again.";
       return false;
@@ -73,8 +72,7 @@
       }
 
       const item = document.createElement("li");
-      item.textContent =
-        `White T-shirt · Size ${size} · Quantity ${quantity}`;
+      item.textContent = `White T-shirt · Size ${size} · Quantity ${quantity}`;
       bagItems.append(item);
     });
 
@@ -97,8 +95,7 @@
       return;
     }
 
-    orderHistoryStatus.textContent =
-      `${orders.length} saved demo ${orders.length === 1 ? "order" : "orders"}.`;
+    orderHistoryStatus.textContent = `${orders.length} saved demo ${orders.length === 1 ? "order" : "orders"}.`;
 
     orders.forEach((order) => {
       const card = document.createElement("article");
@@ -123,8 +120,7 @@
 
       order.items.forEach((item) => {
         const listItem = document.createElement("li");
-        listItem.textContent =
-          `White T-shirt · Size ${item.size} · Quantity ${item.quantity}`;
+        listItem.textContent = `White T-shirt · Size ${item.size} · Quantity ${item.quantity}`;
         itemsList.append(listItem);
       });
 
@@ -154,11 +150,7 @@
       return;
     }
 
-    if (
-      !Number.isInteger(quantity) ||
-      quantity < 1 ||
-      quantity > 10
-    ) {
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
       quantityError.hidden = false;
       quantityInput.setAttribute("aria-invalid", "true");
       quantityInput.focus();
@@ -181,8 +173,7 @@
     renderBag();
 
     const itemWord = quantity === 1 ? "shirt" : "shirts";
-    bagStatus.textContent =
-      `Added ${quantity} ${itemWord} in size ${selected.value} to your demo bag.`;
+    bagStatus.textContent = `Added ${quantity} ${itemWord} in size ${selected.value} to your demo bag.`;
   });
 
   form.addEventListener("change", () => {
@@ -247,8 +238,7 @@
     renderBag();
     renderOrderHistory();
 
-    bagStatus.textContent =
-      `Your demo order was saved! Your reference number is ${order.reference}. Your total is ${money(order.total)}.`;
+    bagStatus.textContent = `Your demo order was saved! Your reference number is ${order.reference}. Your total is ${money(order.total)}.`;
 
     quantityInput.value = "1";
   });
@@ -259,8 +249,7 @@
 
   galleryThumbnails.forEach((thumbnail) => {
     thumbnail.addEventListener("click", () => {
-      const detailView =
-        thumbnail.getAttribute("aria-label") === "Detail view";
+      const detailView = thumbnail.getAttribute("aria-label") === "Detail view";
 
       galleryThumbnails.forEach((option) => {
         const isSelected = option === thumbnail;
